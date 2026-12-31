@@ -79,17 +79,11 @@ node server/server.js
 3. На странице базы в разделе **REST API** скопируйте `UPSTASH_REDIS_REST_URL` и `UPSTASH_REDIS_REST_TOKEN` (кнопка копирования справа от значения). Это и есть `VINMAIR_REDIS_URL` и `VINMAIR_REDIS_TOKEN`.
 
 **Шаг 2. Код на GitHub.**
-1. Создайте пустой репозиторий `VinMair` на [github.com/new](https://github.com/new) (без README).
-2. В папке `C:\Users\Vadim\VinMair` выполните:
-   ```powershell
-   git remote add origin https://github.com/vadimtychkov17-a11y/VinMair.git
-   git push -u origin main
-   ```
-   (`server/data/` в `.gitignore` и в репозиторий не попадёт.)
+Репозиторий уже создан и заполнен: [github.com/vadimtychkov17-a11y/VinMair](https://github.com/vadimtychkov17-a11y/VinMair). После любых правок в `C:\Users\Vadim\VinMair` достаточно выполнить `git push` (`server/data/` в `.gitignore` и в репозиторий не попадёт).
 
 **Шаг 3. Render (3 минуты).**
 1. Зайдите на [render.com](https://render.com) через GitHub.
-2. **New + → Blueprint → выберите репозиторий `VinMair`**. Render прочитает `render.yaml` и создаст сервис `vinmair`.
+2. Откройте [render.com/deploy?repo=https://github.com/vadimtychkov17-a11y/VinMair](https://render.com/deploy?repo=https://github.com/vadimtychkov17-a11y/VinMair) (или **New + → Blueprint → выберите репозиторий `VinMair`**). Render прочитает `render.yaml` и создаст сервис `vinmair`.
 3. На шаге настройки он спросит значения переменных `VINMAIR_REDIS_URL` и `VINMAIR_REDIS_TOKEN` — вставьте их из Upstash. (Если создаёте вручную через **New + → Web Service**: Runtime `Node`, Build Command `npm install`, Start Command `npm start`, Health Check Path `/api/health`, те же две переменные окружения.)
 4. Через 1–2 минуты Render выдаст адрес вида `https://vinmair-xxxx.onrender.com` — это и есть ваш мессенджер, доступный всем.
 
@@ -99,7 +93,8 @@ node server/server.js
 - пока сервер спит, **Upstash продолжает хранить базу** — аккаунты и переписка не теряются ни при засыпании, ни при перезапуске/редеплое;
 - в облачном режиме **вся база шлётся в Redis одним запросом**, а у бесплатного Upstash лимит 10 МБ на запрос, поэтому квота медиа на пользователя в облаке по умолчанию 6 МБ (`VINMAIR_MEDIA_QUOTA_MB`). Для обычных текстовых переписок и небольших стикеров/картинок этого хватает с большим запасом (начальная база занимает ~10 КБ);
 - если Upstash недоступен при старте сервера, сервер 6 раз пробует подключиться и останавливается с понятной ошибкой в логах Render (а не стартует с пустой базой, чтобы не затереть переписку). Если Redis пропал во время работы, сообщения продолжают приниматься в память и сохраняются в Redis, как только связь вернётся;
-- **лимиты Upstash Free**: 250 МБ данных, 500 000 команд в месяц. Одно сохранение = одна команда; VinMair сохраняет не чаще раза в ~1,2 секунды после последнего изменения, так что лимит далеко.
+- **лимиты Upstash Free**: 250 МБ данных, 500 000 команд в месяц. Одно сохранение = одна команда; VinMair сохраняет не чаще раза в ~1,2 секунды после последнего изменения, так что лимит далеко;
+- если `render.com` или `dashboard.render.com` не открывается с вашего интернета — обновите страницу пару раз или включите VPN: у Render несколько адресов и часть из них может не отвечать. Сам мессенджер на `*.onrender.com` открывается напрямую.
 
 ### Вариант Б: бесплатный туннель к компьютеру (без хостинга и аккаунтов)
 
