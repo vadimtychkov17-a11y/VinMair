@@ -1,0 +1,35 @@
+# VinMair · Blueprint для Render (https://render.com) — бесплатный веб-сервис.
+# Как задеплоить: загрузите проект в репозиторий GitHub, в Render нажмите
+# New + → Blueprint → выберите репозиторий. Render сам прочитает этот файл
+# и попросит вставить VINMAIR_REDIS_URL и VINMAIR_REDIS_TOKEN из Upstash.
+#
+# Важно про бесплатный тариф Render:
+#  • сервис «засыпает» после ~15 минут без посетителей, первый запрос после сна
+#    поднимается 30–60 секунд (окно «сервер временно недоступен» как раз это переживёт);
+#  • диск эфемерный, поэтому база VinMair хранится не на диске Render, а в
+#    бесплатном Upstash Redis (VINMAIR_REDIS_URL / VINMAIR_REDIS_TOKEN).
+#    Без этих переменных сервер работает в обычном файловом режиме и данные
+#    будут сбрасываться при каждом перезапуске.
+services:
+  - type: web
+    name: vinmair
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20.11.1"
+      # Из консоли Upstash → ваша база → REST API. sync: false — Render спросит значения при создании.
+      - key: VINMAIR_REDIS_URL
+        sync: false
+      - key: VINMAIR_REDIS_TOKEN
+        sync: false
+      - key: VINMAIR_REDIS_KEY
+        value: vinmair:db
+      - key: VINMAIR_RATE_LIMIT
+        value: "120"
+      - key: VINMAIR_MEDIA_QUOTA_MB
+        value: "6"

@@ -1,0 +1,14 @@
+{
+  "name": "vinmair-server",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Сервер VinMair: HTTP API + WebSocket + файловая база. Только встроенные модули Node.js.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
